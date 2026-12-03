@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen — Food Delivery UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --forest:#2f5d45; --citrus:#e8792c; --tomato:#c1432e;
+    --paper:#fcf7ec; --ink:#2b2a26; --muted:#8a8577; --line:#e3dcc9;
+  }
+  body{ background:#132019 radial-gradient(circle at 50% 0%, #1b2c22 0%, #132019 60%);
+        color:var(--paper); font-family:"DM Sans",sans-serif; }
+  .mono{ font-family:"Space Mono",monospace; }
+  .phone{ width:336px; border:10px solid #0c1512; border-radius:34px; box-shadow:0 30px 60px rgba(0,0,0,.45); }
+  .screen{ height:660px; background:var(--paper); color:var(--ink); border-radius:24px; overflow:hidden; display:flex; flex-direction:column; }
+  .app-top{ background:var(--forest); color:var(--paper); padding:22px 18px 18px; }
+  .chip{ font-size:12.5px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 14px; }
+  .chip-active{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .feature-art{ height:100px; background:linear-gradient(135deg,var(--tomato),var(--citrus)); }
+  .dish-row{ border-top:1px dashed var(--line); padding:13px 0; }
+  .add-btn{ width:30px; height:30px; border-radius:50%; border:1px solid var(--citrus); color:var(--citrus); background:transparent; }
+  .add-btn:hover{ background:var(--citrus); color:var(--paper); }
+  .tab-bar{ border-top:1px solid var(--line); background:var(--paper); }
+  .tab-active{ color:var(--forest); font-weight:600; }
+  .screen-dark{ background:#e9e2cf; justify-content:center; align-items:center; padding:30px 22px; }
+  .ticket{ background:var(--paper); padding:22px 20px 18px; box-shadow:0 10px 24px rgba(0,0,0,.12); max-width:270px; width:100%; }
+  .ticket-divider{ border-top:1px dashed var(--line); margin:14px 0; }
+  .place-order{ background:var(--citrus); color:var(--paper); border:none; border-radius:10px; padding:15px 0; font-weight:600; max-width:270px; width:100%; }
+  .place-order:hover{ background:#d6691f; color:var(--paper); }
+</style>
+</head>
+<body>
+
+  <div class="container py-5">
+
+    <header class="mb-5" style="max-width:520px;">
+      <h1 class="fw-semibold" style="font-size:clamp(26px,3.6vw,36px);">A delivery app, designed like a kitchen ticket.</h1>
+      <p class="mt-2" style="color:#a7b3a9;">Browse on the left. What lands in the kitchen on the right.</p>
+    </header>
+
+    <div class="d-flex flex-wrap justify-content-center gap-5">
+
+      <!-- ===================== PHONE 1 — BROWSE ===================== -->
+      <div class="phone">
+        <div class="screen">
+
+          <div class="app-top">
+            <div class="d-flex align-items-center gap-2 small" style="color:#d7e3da;">
+              <span style="color:var(--citrus); font-size:10px;">●</span>
+              Deliver to — Model Town, Lahore
+            </div>
+            <div class="mt-3 px-3 py-2 small rounded-2" style="background:rgba(252,247,236,.12); border:1px solid rgba(252,247,236,.25); color:#d7e3da;">
+              Search restaurants or dishes
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 px-3 pt-3 pb-1 overflow-auto">
+            <span class="chip chip-active">All</span>
+            <span class="chip">Pizza</span>
+            <span class="chip">Karahi</span>
+            <span class="chip">BBQ</span>
+            <span class="chip">Desserts</span>
+          </div>
+
+          <div class="mx-3 mt-3 rounded-3 overflow-hidden border" style="border-color:var(--line) !important;">
+            <div class="feature-art"></div>
+            <div class="p-3">
+              <h3 class="fs-6 mb-1">Bundu Khan</h3>
+              <p class="small mb-1" style="color:var(--muted);">Pakistani · Karahi · Fast Food</p>
+              <p class="small fw-semibold mb-0" style="color:var(--forest);">4.6 rating — 25–35 min</p>
+            </div>
+          </div>
+
+          <div class="px-3 mt-4 mb-2 small" style="color:var(--muted);">Popular near you</div>
+
+          <ul class="list-unstyled px-3 flex-grow-1 overflow-auto mb-0">
+            <li class="dish-row d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small">Chicken Karahi (Half)</div>
+                <div class="mono small" style="color:var(--muted);">Rs 950</div>
+              </div>
+              <button class="add-btn" type="button">+</button>
+            </li>
+            <li class="dish-row d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small">Seekh Kebab Platter</div>
+                <div class="mono small" style="color:var(--muted);">Rs 680</div>
+              </div>
+              <button class="add-btn" type="button">+</button>
+            </li>
+            <li class="dish-row d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small">Garlic Naan</div>
+                <div class="mono small" style="color:var(--muted);">Rs 90</div>
+              </div>
+              <button class="add-btn" type="button">+</button>
+            </li>
+            <li class="dish-row d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small">Kheer</div>
+                <div class="mono small" style="color:var(--muted);">Rs 220</div>
+              </div>
+              <button class="add-btn" type="button">+</button>
+            </li>
+          </ul>
+
+          <nav class="tab-bar d-flex justify-content-around py-3">
+            <span class="small tab-active">Home</span>
+            <span class="small" style="color:var(--muted);">Search</span>
+            <span class="small" style="color:var(--muted);">Orders</span>
+            <span class="small" style="color:var(--muted);">Profile</span>
+          </nav>
+
+        </div>
+      </div>
+
+      <!-- ===================== PHONE 2 — ORDER TICKET ===================== -->
+      <div class="phone">
+        <div class="screen screen-dark d-flex flex-column">
+
+          <div class="ticket">
+            <div class="d-flex justify-content-between align-items-baseline mb-3">
+              <span class="small" style="color:var(--muted);">Order ticket</span>
+              <span class="mono small">No. 0148</span>
+            </div>
+
+            <ul class="list-unstyled mono small mb-0">
+              <li class="d-flex justify-content-between py-1">
+                <span style="color:var(--tomato); width:26px;">1×</span>
+                <span class="flex-grow-1">Chicken Karahi (Half)</span>
+                <span style="color:var(--muted);">950</span>
+              </li>
+              <li class="d-flex justify-content-between py-1">
+                <span style="color:var(--tomato); width:26px;">2×</span>
+                <span class="flex-grow-1">Garlic Naan</span>
+                <span style="color:var(--muted);">180</span>
+              </li>
+              <li class="d-flex justify-content-between py-1">
+                <span style="color:var(--tomato); width:26px;">1×</span>
+                <span class="flex-grow-1">Seekh Kebab Platter</span>
+                <span style="color:var(--muted);">680</span>
+              </li>
+              <li class="d-flex justify-content-between py-1">
+                <span style="color:var(--tomato); width:26px;">1×</span>
+                <span class="flex-grow-1">Kheer</span>
+                <span style="color:var(--muted);">220</span>
+              </li>
+            </ul>
+
+            <div class="ticket-divider"></div>
+
+            <div class="d-flex justify-content-between mono small" style="color:var(--muted);">
+              <span>Subtotal</span><span>2030</span>
+            </div>
+            <div class="d-flex justify-content-between mono small" style="color:var(--muted);">
+              <span>Delivery</span><span>80</span>
+            </div>
+            <div class="d-flex justify-content-between mono fw-bold mt-2" style="font-size:13.5px;">
+              <span>Total — PKR</span><span>2110</span>
+            </div>
+
+            <div class="ticket-divider"></div>
+            <p class="small text-center mb-0" style="color:var(--muted);">Est. arrival — 35 min</p>
+          </div>
+
+          <button class="place-order mt-4" type="button">Place order</button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+
+<script>
+  let dishes = [];
+  let cart = [];
+
+  const dishList = document.querySelector("ul.list-unstyled.px-3.flex-grow-1.overflow-auto.mb-0");
+  const ticketList = document.querySelector(".ticket ul");
+  const ticketSubtotal = document.querySelector(".ticket .d-flex.justify-content-between.mono.small span:last-child");
+  const ticketTotal = document.querySelector(".ticket .d-flex.justify-content-between.mono.fw-bold.mt-2 span:last-child");
+  const orderNumber = document.querySelector(".ticket .mono.small");
+
+  async function loadDishes() {
+    const response = await fetch("/api/dishes");
+    const result = await response.json();
+
+    if (!result.success) throw new Error("Could not load dishes.");
+    dishes = result.data;
+
+    dishList.innerHTML = "";
+
+    dishes.forEach((dish) => {
+      const li = document.createElement("li");
+      li.className = "dish-row d-flex justify-content-between align-items-center";
+      li.innerHTML = `
+        <div>
+          <div class="small">${dish.name}</div>
+          <div class="mono small" style="color:var(--muted);">Rs ${dish.price}</div>
+        </div>
+        <button class="add-btn" type="button">+</button>
+      `;
+
+      li.querySelector(".add-btn").addEventListener("click", () => addToCart(dish.id));
+      dishList.appendChild(li);
+    });
+  }
+
+  function addToCart(dishId) {
+    const existing = cart.find(item => item.dishId === dishId);
+
+    if (existing) existing.quantity++;
+    else cart.push({ dishId, quantity: 1 });
+
+    updateTicket();
+  }
+
+  function updateTicket() {
+    ticketList.innerHTML = "";
+    let subtotal = 0;
+
+    cart.forEach(item => {
+      const dish = dishes.find(d => d.id === item.dishId);
+      const lineTotal = dish.price * item.quantity;
+      subtotal += lineTotal;
+
+      const li = document.createElement("li");
+      li.className = "d-flex justify-content-between py-1";
+      li.innerHTML = `
+        <span style="color:var(--tomato); width:26px;">${item.quantity}×</span>
+        <span class="flex-grow-1">${dish.name}</span>
+        <span style="color:var(--muted);">${lineTotal}</span>
+      `;
+      ticketList.appendChild(li);
+    });
+
+    const delivery = cart.length ? 80 : 0;
+    const total = subtotal + delivery;
+
+    if (ticketSubtotal) ticketSubtotal.textContent = subtotal;
+    if (ticketTotal) ticketTotal.textContent = total;
+  }
+
+  async function placeOrder() {
+    if (!cart.length) {
+      alert("Please add at least one dish first.");
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: cart })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Order could not be placed.");
+      }
+
+      orderNumber.textContent = `No. ${String(result.data.id).padStart(4, "0")}`;
+
+      alert(
+        `Order #${result.data.id} placed successfully!\n` +
+        `Total: PKR ${result.data.total}\n` +
+        `Status: ${result.data.status}`
+      );
+
+      cart = [];
+      updateTicket();
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  document.querySelector(".place-order").addEventListener("click", placeOrder);
+
+  loadDishes().catch(error => {
+    console.error(error);
+    alert("Backend is not available. Please run npm start first.");
+  });
+</script>
+
+</body>
+</html>
